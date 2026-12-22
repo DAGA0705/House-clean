@@ -483,16 +483,48 @@
     .calc-wrap, .reserva-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
   }
 
-  @media (max-width: 720px) {
-    nav a.link { display: none; }
-    .menu-toggle { display: block; }
+ @media (max-width: 720px) {
+    header {
+      position: sticky;
+      top: 0;
+    }
+
+    header nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 1rem 1.5rem;
+      background: var(--blanco);
+      box-shadow: 0 12px 20px rgba(0,0,0,.10);
+      z-index: 100;
+    }
+
+    header nav.active {
+      display: flex;
+    }
+
+    header nav a {
+      display: block;
+      padding: 1rem 0;
+      text-align: center;
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
     .gallery { grid-template-columns: 1fr; }
     .ph { aspect-ratio: 16 / 10; }
     .cards, .planes, .pasos, .garantias-list { grid-template-columns: 1fr; }
     .fila { grid-template-columns: 1fr; }
     .form-card { padding: 1.5rem; }
     .calc-box { padding: 1.5rem; }
-  }
+}
   /* ---------- EDITOR VISUAL ---------- */
   .editor-btn {
     position: fixed; left: 1.4rem; bottom: 1.4rem; z-index: 70;
@@ -1137,10 +1169,31 @@
       </div>`;
   });
 
-  // Menú móvil simple: lleva a servicios
-  document.getElementById('menuToggle').addEventListener('click', () => {
-    document.getElementById('servicios').scrollIntoView({ behavior: 'smooth' });
+  // Menú móvil desplegable
+const menuToggle = document.getElementById('menuToggle');
+const menuNav = document.querySelector('header nav');
+
+menuToggle.addEventListener('click', () => {
+  const abierto = menuNav.classList.toggle('active');
+
+  menuToggle.setAttribute('aria-expanded', abierto);
+  menuToggle.setAttribute(
+    'aria-label',
+    abierto ? 'Cerrar menú' : 'Abrir menú'
+  );
+
+  menuToggle.textContent = abierto ? '✕' : '☰';
+});
+
+// Cerrar menú al seleccionar una opción
+menuNav.querySelectorAll('a').forEach(enlace => {
+  enlace.addEventListener('click', () => {
+    menuNav.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menú');
+    menuToggle.textContent = '☰';
   });
+});
 </script>
 <!-- EDITOR VISUAL -->
 <button class="editor-btn" id="editorBtn">✎ Editar</button>
