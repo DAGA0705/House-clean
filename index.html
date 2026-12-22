@@ -38,21 +38,40 @@
   img { max-width: 100%; display: block; }
 
   /* ---------- BOTONES ---------- */
-  .btn {
+ .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: .5rem;
-    padding: .95rem 1.8rem;
+    gap: .6rem;
+    padding: 1rem 2rem;
     border-radius: 999px;
     border: 1.5px solid var(--carbon);
     background: var(--carbon);
-    color: var(--arena);
-    font: 600 .95rem 'Nunito Sans', sans-serif;
+    color: var(--blanco);
+    font: 700 .95rem 'Nunito Sans', sans-serif;
     text-decoration: none;
     cursor: pointer;
-    transition: transform .2s, background .2s, color .2s;
-  }
+    box-shadow: 0 5px 15px rgba(58, 50, 41, .12);
+    transition: transform .25s ease, background .25s ease,
+                color .25s ease, box-shadow .25s ease;
+}
+
+.btn:hover {
+    background: var(--acento);
+    border-color: var(--acento);
+    color: var(--blanco);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(194, 112, 61, .25);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 4px;
+}
   .btn:hover { transform: translateY(-2px); }
   .btn-ghost { background: transparent; color: var(--carbon); }
   .btn-ghost:hover { background: var(--carbon); color: var(--arena); }
@@ -512,6 +531,21 @@
   }
 
  @media (max-width: 720px) {
+   .hero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 12vw, 4.2rem);
+}
+
+.hero-text {
+    justify-self: start;
+    max-width: 100%;
+}
     header {
       position: sticky;
       top: 0;
@@ -648,11 +682,11 @@
 
 <div class="gallery reveal" style="margin-top:3rem">
  <div class="ph">
-  <img src="img/limpieza hogar.png" alt="Limpieza de hogar">
+  <img src="img/hogar.jpeg" alt="Limpieza de hogar">
   <span>Hogar</span>
 </div>
 <div class="ph">
-  <img src="img/oficinas.jpeg" alt="Limpieza de oficinas">
+  <img src="img/oficina.jpeg" alt="Limpieza de oficinas">
   <span>Oficinas</span>
 </div>
 <div class="ph">
