@@ -281,19 +281,42 @@ button, input, select, textarea {
   .planes {
     margin-top: 3rem;
     background: var(--taupe);
-    border-radius: 8px;
-    padding: 2.5rem;
+    border-radius: 22px;
+    padding: clamp(1.5rem, 4vw, 3rem);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-  }
-  .plan { text-align: left; }
-  .plan h4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem;
+    box-shadow: 0 12px 30px rgba(58, 50, 41, .08);
+}
+
+.plan {
+    text-align: left;
+    background: rgba(255, 253, 250, .75);
+    border: 1px solid rgba(255, 253, 250, .6);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.plan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(58, 50, 41, .12);
+}
+
+.plan h4 {
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 1.2rem;
-    margin-bottom: .3rem;
-  }
-  .plan p { font-size: .9rem; color: var(--carbon); }
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin-bottom: .7rem;
+    color: var(--carbon);
+}
+
+.plan p {
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--carbon);
+    margin: 0;
+}
 
   /* ---------- CALCULADORA ---------- */
   .calc {
@@ -346,15 +369,88 @@ button, input, select, textarea {
     text-align: center;
   }
   .resultado small { color: var(--carbon-suave); }
-  .resultado strong {
+  
+.calc-box {
+    background: var(--arena);
+    color: var(--carbon);
+    border: 1px solid rgba(185, 165, 146, .35);
+    border-radius: 20px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 10px 30px rgba(58, 50, 41, .06);
+}
+
+.field {
+    margin-bottom: 1.5rem;
+}
+
+.field label {
+    display: block;
+    font-size: .9rem;
+    font-weight: 800;
+    margin-bottom: .65rem;
+    color: var(--carbon);
+}
+
+select, input, textarea {
+    width: 100%;
+    padding: .95rem 1.1rem;
+    border-radius: 12px;
+    border: 1.5px solid rgba(92, 80, 68, .3);
+    background: var(--blanco);
+    font: 400 .95rem 'Nunito Sans', sans-serif;
+    color: var(--carbon);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+select:hover, input:hover, textarea:hover {
+    border-color: var(--taupe);
+}
+
+textarea {
+    border-radius: 14px;
+    resize: vertical;
+    min-height: 110px;
+}
+
+select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 4px rgba(194, 112, 61, .13);
+}
+
+.resultado {
+    margin-top: 1.8rem;
+    padding: 1.6rem;
+    border-radius: 16px;
+    background: var(--blanco);
+    border: 1px solid rgba(185, 165, 146, .35);
+    text-align: center;
+}
+
+.resultado small {
+    color: var(--carbon-suave);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.resultado strong {
     display: block;
     font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 2.2rem;
-    margin-top: .3rem;
-    transition: transform .2s;
-  }
-  .resultado strong.pulse { transform: scale(1.06); }
-  .calc-box .btn { margin-top: 1rem; }
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    margin-top: .4rem;
+    color: var(--acento);
+    transition: transform .2s ease;
+}
+
+.resultado strong.pulse {
+    transform: scale(1.06);
+}
+
+.calc-box .btn {
+    margin-top: 1rem;
+    width: 100%;
+}
+
 
   /* ---------- CÓMO FUNCIONA ---------- */
   .pasos {
