@@ -187,13 +187,22 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
-  .card {
-    background: var(--arena-oscuro);
-    border-radius: 8px;
-    padding: 2rem;
+.card {
+    background: var(--blanco);
+    border: 1px solid rgba(185, 165, 146, .28);
+    border-radius: 18px;
+    padding: 2.2rem;
     display: flex;
     flex-direction: column;
-    transition: transform .3s, box-shadow .3s;
+    gap: .8rem;
+    box-shadow: 0 5px 18px rgba(58, 50, 41, .05);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 35px rgba(58, 50, 41, .12);
+    border-color: var(--taupe);
   }
   .card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -20px rgba(58,50,41,.45); }
   .card h3 { font-size: 1.6rem; margin-bottom: .8rem; }
@@ -620,7 +629,7 @@
 
 <div class="gallery reveal" style="margin-top:3rem">
  <div class="ph">
-  <img src="img/hogar.png" alt="Limpieza de hogar">
+  <img src="img/limpieza hogar.png" alt="Limpieza de hogar">
   <span>Hogar</span>
 </div>
 <div class="ph">
